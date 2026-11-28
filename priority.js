@@ -30,3 +30,11 @@ function prioritySort(tasks) {
     })
 }
 
+function daysUntil(deadline) {
+    const today = new Date()
+    const dueDate = new Date(deadline + "T23:59")
+    const diffTime = dueDate - today
+    const diffDays = Math.floor(diffTime / (1000 * 60 * 60 * 24))
+    return diffDays
+}
+

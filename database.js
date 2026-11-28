@@ -24,9 +24,9 @@ function deleteTask(id) {
     del.run(id)
 }
 
-function completeTask(id) {
-    const complete = db.prepare('UPDATE tasks SET completed = 1 WHERE id = ?')
-    complete.run(id)
+function toggleTask(id) {
+    const toggle = db.prepare('UPDATE tasks SET completed = CASE WHEN completed = 1 THEN 0 ELSE 1 END WHERE id = ?')
+    toggle.run(id)
 }
 
 function getTasks() {
@@ -34,4 +34,4 @@ function getTasks() {
     return get.all()
 }
 
-module.exports = { addTask, deleteTask, completeTask, getTasks }
+module.exports = { addTask, deleteTask, toggleTask, getTasks }

@@ -1,0 +1,140 @@
+body {
+    background: transparent;
+    color: rgb(237, 232, 206);
+    font-size: 16px;
+}
+
+#submit {
+    background-color: transparent;
+    color: white;
+    border-radius: 3px;
+    border: 1px solid white;
+}
+.titlebar {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    -webkit-app-region: drag;
+}
+
+.titlebar h1 {
+    margin: 0;
+}
+
+#closeWindow {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 18px;
+    height: 18px;
+    padding: 0;
+    border: 1px solid white;
+    border-radius: 50%;
+    background: transparent;
+    color: #242424;
+    font-size: 13px;
+    line-height: 1;
+    cursor: pointer;
+    -webkit-app-region: no-drag;
+}
+
+#closeWindow:hover {
+    background-color: #f06b65;
+}
+.taskItem {
+    background: rgba(46, 46, 72, 0.45);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    position: relative;
+    padding: 8px;
+    border-radius: 10px;
+    margin-bottom: 8px;
+}
+
+.taskText {
+    flex: 1;
+}
+
+.taskItem.completed .taskText {
+    text-decoration: line-through;
+    color: gray;
+}
+
+.actions {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    opacity: 0;
+    pointer-events: none;
+}
+
+.taskItem:hover .actions,
+.taskItem:focus-within .actions {
+    opacity: 1;
+    pointer-events: auto;
+}
+
+.actions button,
+.taskMenu button {
+    background-color: transparent;
+    color: white;
+    border: 1px solid white;
+    cursor: pointer;
+}
+
+.actions button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 20px;
+    height: 20px;
+    padding: 0;
+}
+
+.actions button[data-action="options"] {
+    border-radius: 50%;
+    font-size: 20px;
+    line-height: 1;
+}
+
+.actions .completeButton {
+    border-radius: 4px;
+    font-size: 18px;
+}
+
+.actions .completeButton[aria-pressed="true"] {
+    background-color: #39734b;
+}
+
+.taskMenu {
+    display: none;
+    position: absolute;
+    z-index: 1;
+    top: calc(100% - 4px);
+    right: 8px;
+    padding: 4px;
+    background-color: rgb(37, 42, 43);
+    border: 1px solid white;
+    border-radius: 4px;
+}
+
+.taskItem.menuOpen .taskMenu {
+    display: block;
+}
+
+.taskMenu button {
+    padding: 6px 12px;
+    border: 0;
+}
+
+#addTask {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-top: 10px;
+    border-radius: 4px;
+    background-color: rgba(46, 46, 72, 0.65);
+    color: white;
+}

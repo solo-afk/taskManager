@@ -8,5 +8,9 @@ contextBridge.exposeInMainWorld('api', {
 
     deleteTask: (id) => ipcRenderer.invoke('delete-task', id),
 
-    completeTask: (id) => ipcRenderer.invoke('complete-task', id)
+    toggleTask: (id) => ipcRenderer.invoke('toggle-task', id),
+
+    closeWindow: () => ipcRenderer.send('close-window'),
+
+    expandWindow: (expanded) => ipcRenderer.invoke('set-expanded', expanded)
 });
