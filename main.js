@@ -1,17 +1,24 @@
-const {app, BrowserWindow, ipcMain} = require('electron')
+const {app, BrowserWindow, ipcMain, screen} = require('electron')
 const path = require('path')
 
 const {
   addTask,
   getTasks,
   deleteTask,
-  toggleTask
+  toggleTask,
+  editTask
 } = require('./database')
+
+const COLLAPSED_SIZE = 72
+const PANEL_WIDTH = 320
+const EXPANDED_W = COLLAPSED_SIZE + PANEL_WIDTH
+const EXPANDED_H = 300
 
 const createWindow = () => {
   const win = new BrowserWindow({
-    width: 320,
-    height: 300,
+    width: COLLAPSED_SIZE,
+    height: COLLAPSED_SIZE,
+    resizable: false,
     frame: false,
     transparent: true,
     hasShadow: false,
@@ -41,6 +48,10 @@ ipcMain.handle('delete-task', (event, id) => {
     return deleteTask(id);
 });
 
+ipcMain.handle('edit-task', (event, updatedTask) => {
+    return editTask(updatedTask);
+});
+
 ipcMain.handle('toggle-task', (event, id) => {
     return toggleTask(id);
 });
@@ -50,17 +61,41 @@ ipcMain.on('close-window', (event) => {
     if (browserWindow) browserWindow.close()
 })
 
+let expandShift = { x: 0, y: 0 }
+
 ipcMain.handle('set-expanded', (event, expanded) => {
     const win = BrowserWindow.fromWebContents(event.sender)
+    if (!win) return
     const b = win.getBounds()
-    const w = expanded ? 340 : 72
-    const h = expanded ? 420 : 72
-    win.setBounds({
-        x: b.x + b.width - w,    // keep the right edge fixed
-        y: b.y + b.height - h,   // keep the bottom edge fixed
-        width: w,
-        height: h
-    })
+
+    if (expanded) {
+        const area = screen.getDisplayMatching(b).workArea
+        const overflowX = b.x + EXPANDED_W - (area.x + area.width)
+        const overflowY = b.y + EXPANDED_H - (area.y + area.height)
+        expandShift = { x: Math.max(0, overflowX), y: Math.max(0, overflowY) }
+
+        win.setBounds({
+            x: b.x - expandShift.x,
+            y: b.y - expandShift.y,
+            width: EXPANDED_W,
+            height: EXPANDED_H
+        })
+    } else {
+        win.setBounds({
+            x: b.x + expandShift.x,
+            y: b.y + expandShift.y,
+            width: COLLAPSED_SIZE,
+            height: COLLAPSED_SIZE
+        })
+        expandShift = { x: 0, y: 0 }
+    }
+})
+
+ipcMain.on('move-window-by', (event, dx, dy) => {
+  const win = BrowserWindow.fromWebContents(event.sender)
+  if (!win) return
+  const [x,y] = win.getPosition()
+  win.setPosition(x + dx, y + dy)
 })
 
 app.whenReady().then(() => {

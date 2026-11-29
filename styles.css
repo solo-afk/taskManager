@@ -1,7 +1,70 @@
+html {
+    background: transparent;
+}
+
+[hidden] {
+    display: none !important;
+}
+
 body {
     background: transparent;
     color: rgb(237, 232, 206);
     font-size: 16px;
+    margin: 0;          
+    overflow: hidden;   
+}
+
+#app {
+    display: flex;
+    align-items: flex-start;
+}
+
+#avatar {
+    position: relative;
+    width: 72px;
+    height: 72px;
+    flex-shrink: 0;         
+    border-radius: 16px;
+    background: #292f43;    
+    cursor: pointer;
+    user-select: none;
+}
+
+#taskCount {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    align-items: flex-start;
+    justify-content: center;
+    box-sizing: border-box;
+    border-radius: inherit;
+    background: transparent;
+    padding-top: 10px;
+    font-size: 32px;
+    font-weight: bold;
+}
+
+#taskText {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    align-items: flex-end;
+    justify-content: center;
+    box-sizing: border-box;
+    border-radius: inherit;
+    background: transparent;
+    padding-bottom: 10px;
+    font-size: 14px;
+    font-weight: bold;
+}
+
+
+#panel {
+    width: 320px;
+    box-sizing: border-box;
+    padding: 8px;
+    height: 100vh;          
+    overflow-y: auto;       
 }
 
 #submit {
@@ -42,7 +105,7 @@ body {
     background-color: #f06b65;
 }
 .taskItem {
-    background: rgba(46, 46, 72, 0.45);
+    background: rgba(46, 46, 72, 0.65);
     display: flex;
     align-items: center;
     justify-content: space-between;
@@ -59,7 +122,7 @@ body {
 
 .taskItem.completed .taskText {
     text-decoration: line-through;
-    color: gray;
+    color: rgb(237, 232, 206);
 }
 
 .actions {
@@ -116,12 +179,14 @@ body {
     right: 8px;
     padding: 4px;
     background-color: rgb(37, 42, 43);
-    border: 1px solid white;
+    border: 1px solid rgb(237, 232, 206);
     border-radius: 4px;
 }
 
 .taskItem.menuOpen .taskMenu {
-    display: block;
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
 }
 
 .taskMenu button {
@@ -135,6 +200,6 @@ body {
     gap: 8px;
     margin-top: 10px;
     border-radius: 4px;
-    background-color: rgba(46, 46, 72, 0.65);
-    color: white;
+    background-color: rgba(46, 46, 72, 0.75);
+    color: rgb(237, 232, 206);
 }

@@ -12,26 +12,39 @@
       content="default-src 'self'; script-src 'self'"
     >
     <title>Task Manager</title>
+    <!-- CHANGED: moved the stylesheet link up into the head (it was at the bottom of the body) -->
+    <link rel="stylesheet" href="styles.css">
   </head>
   <body>
-    <header class="titlebar">
-      <h1 id="appTitle">Tasks</h1>
-      <button id="closeWindow" type="button" aria-label="Close window">×</button>
-    </header>
-    <div id="taskList">Nothing yet to see</div>
-    <button id="addTask">Add Task</button>
+    <!-- NEW: everything is wrapped in #app. The avatar is always visible,
+         and the panel (your old content) opens to its right. -->
+    <div id="app">
+      <div id="avatar">
+        <span id="taskCount" aria-live="polite" aria-atomic="true">0</span>
+        <span id="taskText" aria-live="polite" aria-atomic="true">URGENT</span>
+      </div>
 
-    <div id="addItem" hidden>
-      <input type="text" id="title" placeholder="Title">
-      <input type="date" id="deadline" placeholder="Deadline">
-      <select id="importance">
-        <option value="0">Low</option>
-        <option value="1">Medium</option>
-        <option value="2">High</option>
-      </select>
-      <button id="submit">Submit</button>
+      <div id="panel" hidden>
+        <header class="titlebar">
+          <h1 id="appTitle">Tasks</h1>
+          <button id="closeWindow" type="button" aria-label="Close window">×</button>
+        </header>
+        <div id="taskList">Nothing yet to see</div>
+        <button id="addTask">Add Task</button>
+
+        <div id="addItem" hidden>
+          <input type="text" id="title" placeholder="Title">
+          <input type="date" id="deadline" placeholder="Deadline">
+          <select id="importance">
+            <option value="0">Low</option>
+            <option value="1">Medium</option>
+            <option value="2">High</option>
+          </select>
+          <button id="submit">Submit</button>
+        </div>
+      </div>
     </div>
-    <link rel="stylesheet" href="styles.css">
+
     <script src="priority.js"></script>
     <script src="renderer.js"></script>
   </body>

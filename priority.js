@@ -38,3 +38,7 @@ function daysUntil(deadline) {
     return diffDays
 }
 
+function displayCount(tasks) {
+    return tasks.filter(task => taskScore(task) > 6 && !task.completed).length
+}
+
