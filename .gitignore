@@ -161,3 +161,4 @@ vite.config.ts.timestamp-*
 *.db-shm
 *.sqlite
 *.sqlite3
+out/

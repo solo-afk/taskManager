@@ -16,6 +16,14 @@ let currTasks = []
 let editingId = null
 
 
+function resetTaskForm() {
+    editingId = null
+    titleInput.value = ''
+    deadlineInput.value = ''
+    importanceInput.value = 0
+    submitBtn.textContent = 'Submit'
+}
+
 async function refresh() {
     const tasks = await window.api.getTasks()
     currTasks = tasks
@@ -78,6 +86,10 @@ avatar.addEventListener('mousedown', (event) => {
 addBtn.addEventListener('click', () => {
     const isOpen = !addItem.hidden
     addItem.hidden = isOpen
+
+    if (!isOpen) {
+        resetTaskForm()
+    }
 })
 
 function closeTaskMenu(item) {
@@ -93,6 +105,7 @@ document.addEventListener('click', (event) => {
 
     if (!addItem.contains(event.target) && !addBtn.contains(event.target) && !clickedEdit) {
         addItem.hidden = true
+        resetTaskForm()
     }
 
     const clickedMenu = event.target.closest('.taskMenu, [data-action="options"]')
@@ -125,6 +138,7 @@ submitBtn.addEventListener('click', async () => {
         }
         refresh()
         addItem.hidden = true
+        resetTaskForm()
     }
 })
 
@@ -245,3 +259,7 @@ function displayTasks(tasks) {
 }
 
 refresh()
+
+setInterval(() => {
+    if (!taskDisplay.querySelector('.menuOpen')) refresh()
+}, 60 * 1000)

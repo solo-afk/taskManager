@@ -98,9 +98,13 @@ ipcMain.on('move-window-by', (event, dx, dy) => {
   win.setPosition(x + dx, y + dy)
 })
 
-app.whenReady().then(() => {
-  createWindow()
-})
+if (!app.requestSingleInstanceLock()) {
+    app.quit()
+} else {
+    app.whenReady().then(() => {
+        createWindow()
+    })
+}
 
 app.on('window-all-closed', () => {
   app.quit()
